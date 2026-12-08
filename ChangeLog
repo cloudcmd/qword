@@ -1,3 +1,12 @@
+2026.12.08, v1.1.25
+
+fix:
+- 28d8d66 client: keep indent after enter vim
+
+feature:
+- 9e0bc2b qword: restbox v5.0.1
+- 4d01d81 qword: eslint-plugin-putout v32.0.0
+
 2026.11.25, v1.1.24
 
 feature:
