@@ -27,10 +27,11 @@ export const keepIndentAfterEnterVim = EditorState.transactionFilter.of((tr) => 
     let insertedNewline = false;
     let alreadyIndented = false;
     
-    tr.changes.iterChanges((_fromA, _toA, _fromB, _toB, inserted) => {
+    tr.changes.iterChanges((fromA, toA, _fromB, _toB, inserted) => {
         const text = inserted.toString();
+        const isPureInsertion = fromA === toA;
         
-        if (text === '\n')
+        if (text === '\n' && isPureInsertion)
             insertedNewline = true;
         
         if (text.endsWith(`\n${indent}`))

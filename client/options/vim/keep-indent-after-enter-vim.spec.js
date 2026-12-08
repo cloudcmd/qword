@@ -169,6 +169,26 @@ test('keepIndentAfterEnterVim: no-op when newline comes with indent', (t) => {
     t.end();
 });
 
+test('keepIndentAfterEnterVim: no-op when a non-Enter change replaces text with a newline', (t) => {
+    const state = makeState('    hello\\n');
+    const next = state.update({
+        changes: {
+            from: 9,
+            to: 11,
+            insert: '\n',
+        },
+        selection: {
+            anchor: 10,
+        },
+    }).state;
+    
+    const result = next.doc.toString();
+    const expected = '    hello\n';
+    
+    t.equal(result, expected);
+    t.end();
+});
+
 test('keepIndentAfterEnterVim: no-op when inserted text is more than a newline (paste)', (t) => {
     const state = makeState('    hello');
     const next = state.update({
