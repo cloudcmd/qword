@@ -1,6 +1,7 @@
 import path, {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import process from 'node:process';
+import {rspack} from '@rspack/core';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -59,4 +60,7 @@ export default {
             },
         }],
     },
+    plugins: [new rspack.DefinePlugin({
+        global: 'globalThis',
+    })],
 };
