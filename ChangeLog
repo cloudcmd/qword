@@ -1,3 +1,8 @@
+2026.12.10, v1.1.26
+
+fix:
+- 1cff921 server: reject static asset requests outside the package directory
+
 2026.12.08, v1.1.25
 
 fix:
