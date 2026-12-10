@@ -60,7 +60,9 @@ export default {
             },
         }],
     },
-    plugins: [new rspack.DefinePlugin({
-        global: 'globalThis',
-    })],
+    plugins: [
+        new rspack.DefinePlugin({
+            global: 'globalThis',
+        }),
+    ],
 };
