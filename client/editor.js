@@ -19,7 +19,6 @@ import {observeResize} from './dom.js';
 export default class Editor {
     #view;
     #vimEnabled = false;
-    #savedValue = '';
     #emitter;
     constructor(element, options = {}) {
         this.#emitter = Emitify();
@@ -39,6 +38,8 @@ export default class Editor {
         });
         
         observeResize(this.#view, element);
+        
+        this._savedValue = this.getValue();
     }
     
     getValue() {
@@ -125,7 +126,7 @@ export default class Editor {
     }
     
     isChanged() {
-        return this.getValue() !== this.#savedValue;
+        return this.getValue() !== this._savedValue;
     }
     
     clearHistory() {

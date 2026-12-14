@@ -2,7 +2,7 @@ import '../css/qword.css';
 import * as smalltalk from 'smalltalk';
 import jssha from 'jssha';
 import load from 'load.js';
-import {createPatch} from 'daffy';
+import daffy from 'daffy';
 import * as restafary from 'restafary/client';
 import {tryToCatch} from 'try-to-catch';
 import {tryCatch} from 'try-catch';
@@ -14,6 +14,8 @@ import _initSocket from './_init-socket.js';
 import _onSave from './_on-save.js';
 import showMessage from './show-message.js';
 import loadRemote, {loadModules, loadOptions} from './loadremote.js';
+
+const {createPatch} = daffy;
 
 const isString = (a) => typeof a === 'string';
 
@@ -190,7 +192,7 @@ class MainQword extends Editor {
     }
 }
 
-Qword.prototype._clipboard = _clipboard;
-Qword.prototype.save = save;
-Qword.prototype._onSave = _onSave;
-Qword.prototype.showMessage = showMessage;
+MainQword.prototype._clipboard = _clipboard;
+MainQword.prototype.save = save;
+MainQword.prototype._onSave = _onSave;
+MainQword.prototype.showMessage = showMessage;

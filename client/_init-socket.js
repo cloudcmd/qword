@@ -1,5 +1,7 @@
-import {applyPatch} from 'daffy';
+import daffy from 'daffy';
 import {alert} from 'smalltalk';
+
+const {applyPatch} = daffy;
 
 const getHost = () => {
     const l = location;
