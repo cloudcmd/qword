@@ -5,7 +5,7 @@ export function clearHistory(view, historyCompartment, vimEnabled) {
     if (!view)
         return;
     
-    const effects = [history];
+    const effects = [history()];
     
     if (!vimEnabled)
         effects.push(keymap.of(historyKeymap));

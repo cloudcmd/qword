@@ -57,6 +57,48 @@ test('history: clearHistory null view does not throw', (t) => {
     t.end();
 });
 
+test('history: clearHistory keeps history working so undo works after it', (t) => {
+    const element = document.createElement('div');
+    document.body.appendChild(element);
+    const compartment = new Compartment();
+    
+    const view = new EditorView({
+        state: EditorState.create({
+            doc: 'hello',
+            extensions: [
+                compartment.of(historyExtensions),
+            ],
+        }),
+        parent: element,
+    });
+    
+    clearHistory(view, compartment, false);
+    
+    view.dispatch({
+        changes: {
+            from: 5,
+            insert: ' world',
+        },
+        userEvent: 'input',
+    });
+    
+    const undoEvent = new KeyboardEvent('keydown', {
+        key: 'z',
+        ctrlKey: true,
+        bubbles: true,
+        cancelable: true,
+    });
+    
+    view.contentDOM.dispatchEvent(undoEvent);
+    
+    const result = view.state.doc.toString();
+    
+    view.destroy();
+    
+    t.equal(result, 'hello');
+    t.end();
+});
+
 test('history: clearHistory with vim keeps history so u can undo', (t) => {
     const element = document.createElement('div');
     document.body.appendChild(element);
