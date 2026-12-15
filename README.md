@@ -70,8 +70,6 @@ app.use(qword({
     online: true, // default
     diff: true, // default
     zip: true, // default
-    dropbox: false, // optional
-    dropboxToken: 'token', //  optional
 }));
 
 app.listen(31_337);

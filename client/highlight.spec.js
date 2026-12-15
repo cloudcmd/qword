@@ -14,14 +14,28 @@ test('highlight: highlightStyle has specs array', (t) => {
 });
 
 test('highlight: highlightStyle has keyword class', (t) => {
-    const hasKeyword = highlightStyle.specs.some((s) => s.class === 'hl-keyword');
+    let hasKeyword = false;
+    
+    for (const s of highlightStyle.specs) {
+        if (s.class === 'hl-keyword') {
+            hasKeyword = true;
+            break;
+        }
+    }
     
     t.ok(hasKeyword);
     t.end();
 });
 
 test('highlight: highlightStyle has function class', (t) => {
-    const hasFunction = highlightStyle.specs.some((s) => s.class === 'hl-function');
+    let hasFunction = false;
+    
+    for (const s of highlightStyle.specs) {
+        if (s.class === 'hl-function') {
+            hasFunction = true;
+            break;
+        }
+    }
     
     t.ok(hasFunction);
     t.end();
